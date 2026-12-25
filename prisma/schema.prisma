@@ -1,0 +1,177 @@
+// Prisma schema — сайт-каталог новостроек СК «МИР»
+// Структура «Проект (ЖК) → Корпус (дом) → Помещение» позволяет
+// добавлять новые объекты без изменения кода.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("MANAGER") // ADMIN | MANAGER
+  createdAt    DateTime @default(now())
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  shortName    String?
+  tagline      String
+  description  String
+  address      String
+  city         String   @default("Петрозаводск")
+  latitude     Float    @default(61.789)
+  longitude    Float    @default(34.358)
+  mapZoom      Int      @default(15)
+  heroTitle    String
+  heroSubtitle String
+  heroImage    String   @default("/images/house/hero.jpg")
+  usp          String   @default("[]") // JSON: string[]
+  advantages   String   @default("[]") // JSON: {title, text}[]
+  phone        String
+  phoneSales   String?
+  email        String
+  telegram     String?
+  whatsapp     String?
+  metrikaId    String?
+  ogImage      String?
+  isPublished  Boolean  @default(true)
+  isFeatured   Boolean  @default(false)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  buildings Building[]
+  leads     Lead[]
+  faqs      FaqItem[]
+}
+
+model FaqItem {
+  id          String   @id @default(cuid())
+  projectId   String?
+  question    String
+  answer      String
+  category    String   @default("Покупка") // Покупка | Ипотека | Документы | Отделка | Общее
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, isPublished, sortOrder])
+}
+
+model Building {
+  id              String   @id @default(cuid())
+  projectId       String
+  name            String
+  slug            String
+  floors          Int      @default(5)
+  completionDate  String   @default("IV квартал 2027")
+  description     String?
+  progress        Int      @default(0)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  project         Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  units           Unit[]
+  progressUpdates ProgressUpdate[]
+  documents       Document[]
+  leads           Lead[]
+
+  @@unique([projectId, slug])
+}
+
+model Unit {
+  id             String   @id @default(cuid())
+  buildingId     String
+  number         String
+  type           String   @default("APARTMENT") // APARTMENT | OFFICE | STORAGE
+  rooms          Int?
+  floor          Int      @default(1)
+  area           Float
+  livingArea     Float?
+  kitchenArea    Float?
+  price          Int
+  pricePerMeter  Int?
+  status         String   @default("AVAILABLE") // AVAILABLE | RESERVED | SOLD
+  layoutImage    String?
+  description    String?
+  features       String   @default("[]") // JSON: string[]
+  ceilingHeight  Float?
+  balcony        String?
+  bathroom       String?
+  windowView     String?
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  leads    Lead[]
+
+  @@unique([buildingId, number])
+  @@index([buildingId, type, status])
+}
+
+model ProgressUpdate {
+  id          String   @id @default(cuid())
+  buildingId  String
+  month       String
+  title       String
+  description String?
+  imageUrl    String
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  buildingId String
+  title     String
+  category  String   @default("OTHER") // PERMIT | PROJECT_DECLARATION | EXPERTISE | OTHER
+  fileUrl   String
+  fileName  String?
+  fileSize  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  building Building @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+}
+
+model Lead {
+  id           String   @id @default(cuid())
+  projectId    String?
+  buildingId   String?
+  unitId       String?
+  type         String   // VIEWING | PLAN | BOOKING | CONTACT | MORTGAGE
+  name         String
+  phone        String
+  email        String?
+  message      String?
+  source       String?
+  pageUrl      String?
+  status       String   @default("NEW") // NEW | IN_PROGRESS | DONE
+  emailSent    Boolean  @default(false)
+  telegramSent Boolean  @default(false)
+  n8nSent      Boolean  @default(false)
+  notifyError  String?
+  createdAt    DateTime @default(now())
+
+  project  Project?  @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  building Building? @relation(fields: [buildingId], references: [id], onDelete: SetNull)
+  unit     Unit?     @relation(fields: [unitId], references: [id], onDelete: SetNull)
+}

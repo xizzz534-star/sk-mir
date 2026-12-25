@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Не относятся к проекту сайта СК «МИР»
+    "aurum/**",
+    "Готовая работа/**",
   ]),
 ]);
 

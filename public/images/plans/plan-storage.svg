@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e0d6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#faf7f2"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <rect x="190" y="140" width="420" height="310" fill="#ffffff" stroke="#22272d" stroke-width="14"/>
+  <!-- shelving -->
+  <rect x="205" y="155" width="60" height="280" fill="#f2ede5" stroke="#b58d62" stroke-width="3"/>
+  <line x1="205" y1="225" x2="265" y2="225" stroke="#b58d62" stroke-width="3"/>
+  <line x1="205" y1="295" x2="265" y2="295" stroke="#b58d62" stroke-width="3"/>
+  <line x1="205" y1="365" x2="265" y2="365" stroke="#b58d62" stroke-width="3"/>
+
+  <text x="430" y="285" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="22" font-weight="700">КЛАДОВАЯ</text>
+  <text x="430" y="318" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">3,5–7,8 м²</text>
+
+  <!-- door -->
+  <path d="M190 390 Q240 390 240 340" fill="none" stroke="#b58d62" stroke-width="3"/>
+
+  <text x="400" y="530" text-anchor="middle" fill="#9a9388" font-family="Arial, sans-serif" font-size="14">Планировка схематична. Не является публичной офертой.</text>
+</svg>

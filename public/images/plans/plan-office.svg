@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e0d6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#faf7f2"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <rect x="80" y="100" width="640" height="390" fill="#ffffff" stroke="#22272d" stroke-width="14"/>
+  <line x1="500" y1="100" x2="500" y2="490" stroke="#22272d" stroke-width="10"/>
+  <line x1="500" y1="300" x2="720" y2="300" stroke="#22272d" stroke-width="10"/>
+  <line x1="80" y1="390" x2="500" y2="390" stroke="#22272d" stroke-width="10"/>
+
+  <text x="290" y="235" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="22" font-weight="700">ОТКРЫТОЕ</text>
+  <text x="290" y="264" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="22" font-weight="700">ПРОСТРАНСТВО</text>
+  <text x="290" y="296" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">52,0 м²</text>
+
+  <text x="610" y="195" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="18" font-weight="700">КАБИНЕТ</text>
+  <text x="610" y="222" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="14">14,0 м²</text>
+
+  <rect x="512" y="312" width="196" height="166" fill="#eef2f3"/>
+  <text x="610" y="385" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="14">санузел / кухня</text>
+
+  <text x="290" y="445" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">входная группа / ресепшн</text>
+
+  <!-- windows -->
+  <rect x="140" y="92" width="210" height="16" fill="#9fc0d8" stroke="#22272d" stroke-width="3"/>
+  <rect x="410" y="92" width="60" height="16" fill="#9fc0d8" stroke="#22272d" stroke-width="3"/>
+
+  <!-- doors -->
+  <path d="M500 230 Q460 230 460 270" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M500 350 Q450 350 450 390" fill="none" stroke="#b58d62" stroke-width="3"/>
+
+  <text x="400" y="560" text-anchor="middle" fill="#9a9388" font-family="Arial, sans-serif" font-size="14">Планировка схематична. Не является публичной офертой.</text>
+</svg>

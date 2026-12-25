@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e7e0d6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="#faf7f2"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+
+  <rect x="80" y="90" width="640" height="410" fill="#ffffff" stroke="#22272d" stroke-width="14"/>
+  <!-- rooms left / center -->
+  <line x1="330" y1="90" x2="330" y2="330" stroke="#22272d" stroke-width="10"/>
+  <line x1="330" y1="330" x2="720" y2="330" stroke="#22272d" stroke-width="10"/>
+  <line x1="100" y1="380" x2="720" y2="380" stroke="#22272d" stroke-width="10"/>
+  <line x1="560" y1="90" x2="560" y2="380" stroke="#22272d" stroke-width="10"/>
+  <line x1="110" y1="90" x2="110" y2="380" stroke="none"/>
+  <line x1="300" y1="380" x2="300" y2="500" stroke="#22272d" stroke-width="10"/>
+  <line x1="520" y1="380" x2="520" y2="500" stroke="#22272d" stroke-width="10"/>
+
+  <!-- room 1 -->
+  <text x="205" y="225" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="19" font-weight="700">СПАЛЬНЯ</text>
+  <text x="205" y="253" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">15,8 м²</text>
+  <!-- room 2 -->
+  <text x="445" y="225" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="19" font-weight="700">ГОСТИНАЯ</text>
+  <text x="445" y="253" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">19,5 м²</text>
+
+  <!-- kitchen -->
+  <text x="640" y="185" text-anchor="middle" fill="#22272d" font-family="Arial, sans-serif" font-size="18" font-weight="700">КУХНЯ</text>
+  <text x="640" y="212" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">11,2 м²</text>
+  <rect x="572" y="102" width="148" height="20" fill="#c8a97e" opacity="0.75"/>
+  <rect x="572" y="300" width="148" height="20" fill="#c8a97e" opacity="0.75"/>
+  <circle cx="610" cy="250" r="14" fill="none" stroke="#22272d" stroke-width="3"/>
+  <circle cx="650" cy="250" r="14" fill="none" stroke="#22272d" stroke-width="3"/>
+
+  <!-- hall + bath -->
+  <text x="200" y="445" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="15">прихожая</text>
+  <rect x="410" y="392" width="140" height="96" fill="#eef2f3"/>
+  <text x="480" y="445" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="14">санузел</text>
+
+  <!-- balcony -->
+  <rect x="120" y="500" width="170" height="46" fill="#f2ede5" stroke="#22272d" stroke-width="6"/>
+  <text x="205" y="530" text-anchor="middle" fill="#6b655c" font-family="Arial, sans-serif" font-size="14">балкон</text>
+
+  <!-- windows -->
+  <rect x="140" y="82" width="140" height="16" fill="#9fc0d8" stroke="#22272d" stroke-width="3"/>
+  <rect x="380" y="82" width="140" height="16" fill="#9fc0d8" stroke="#22272d" stroke-width="3"/>
+  <rect x="590" y="82" width="100" height="16" fill="#9fc0d8" stroke="#22272d" stroke-width="3"/>
+
+  <!-- doors -->
+  <path d="M330 250 Q380 250 380 210" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M560 250 Q610 250 610 210" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M260 380 Q260 340 300 340" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M450 380 Q450 340 490 340" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M410 430 Q370 430 370 390" fill="none" stroke="#b58d62" stroke-width="3"/>
+  <path d="M170 500 Q170 450 210 450" fill="none" stroke="#b58d62" stroke-width="3"/>
+
+  <text x="400" y="560" text-anchor="middle" fill="#9a9388" font-family="Arial, sans-serif" font-size="14">Планировка схематична. Не является публичной офертой.</text>
+</svg>

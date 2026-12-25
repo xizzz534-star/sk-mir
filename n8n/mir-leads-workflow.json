@@ -1,0 +1,112 @@
+{
+  "name": "СК «МИР» — заявки с сайта",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mir-leads",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-mir-leads",
+      "name": "Webhook: заявка с сайта",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-680, 0],
+      "webhookId": "mir-leads-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json.body ?? $input.first().json;\nconst lead = payload.lead ?? payload;\nconst esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst lines = [\n  `<b>🔔 Новая заявка: ${esc(lead.typeLabel || lead.type)}</b>`,\n  '',\n  `<b>Имя:</b> ${esc(lead.name)}`,\n  `<b>Телефон:</b> ${esc(lead.phone)}`,\n];\nif (lead.email) lines.push(`<b>Email:</b> ${esc(lead.email)}`);\nif (lead.projectName) lines.push(`<b>Объект:</b> ${esc(lead.projectName)}`);\nif (lead.unitLabel) lines.push(`<b>Помещение:</b> ${esc(lead.unitLabel)}`);\nif (lead.message) lines.push(`<b>Комментарий:</b> ${esc(lead.message)}`);\nif (lead.source) lines.push(`<b>Источник:</b> ${esc(lead.source)}`);\nif (lead.pageUrl) lines.push(`<b>Страница:</b> ${esc(lead.pageUrl)}`);\nconst summary = lines.join('\\n');\nconst subject = `Новая заявка: ${lead.typeLabel || lead.type} — ${lead.name || ''}${lead.unitLabel ? ` (${lead.unitLabel})` : ''}`;\nreturn [{ json: { ...lead, summary, subject } }];"
+      },
+      "id": "format-lead",
+      "name": "Формат сообщения",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-440, 0]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_CHAT_ID",
+        "text": "={{ $json.summary }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "telegram-notify",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [-180, -140],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_WITH_TELEGRAM_CREDENTIAL",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fromEmail": "СК «МИР» <mir-sk-office@mail.ru>",
+        "toEmail": "mir-sk-office@mail.ru",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.summary }}",
+        "options": {}
+      },
+      "id": "email-notify",
+      "name": "Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [-180, 120],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_SMTP_CREDENTIAL",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Webhook: заявка с сайта": {
+      "main": [
+        [
+          {
+            "node": "Формат сообщения",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Формат сообщения": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "versionId": "mir-leads-v1",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
